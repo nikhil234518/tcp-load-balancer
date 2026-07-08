@@ -1,190 +1,120 @@
-# TCP Load Balancer
+# 🚀 TCP Load Balancer (C++17)
 
-A multithreaded TCP Load Balancer written in Modern C++17.
+A high-performance multithreaded TCP Load Balancer built from scratch in Modern C++17 using POSIX sockets.
 
----
-
-## Features
-
-- Multi-threaded Load Balancer
-- Multiple Backend Servers
-- Round Robin Scheduling
-- Least Connections Scheduling
-- Automatic Health Checking
-- Automatic Backend Recovery
-- Thread-safe Logger
-- Runtime Statistics
-- Configuration File Support
-- Graceful Shutdown
-- Modular OOP Design
-- CMake Build System
+The project simulates how production load balancers distribute incoming TCP connections across multiple backend servers while providing health monitoring, automatic failover, and multiple scheduling algorithms.
 
 ---
 
-## Architecture
+## ✨ Features
+
+- ✅ Multi-threaded TCP Load Balancer
+- ✅ Round Robin Scheduling
+- ✅ Least Connections Scheduling
+- ✅ Automatic Backend Health Checking
+- ✅ Automatic Backend Recovery
+- ✅ Thread-safe Logging
+- ✅ Runtime Statistics
+- ✅ Configurable Backend Servers
+- ✅ Graceful Shutdown
+- ✅ Modern C++17
+- ✅ CMake Build System
+
+---
+
+## 🏗 Architecture
 
 ```
-
-                 +----------------+
-                 |     Client     |
-                 +--------+-------+
-                          |
-                          |
-                          v
-                +--------------------+
-                |   Load Balancer    |
-                +---------+----------+
-                          |
-         +----------------+----------------+
-         |                |                |
-         |                |                |
-         v                v                v
-  Scheduler        Statistics      Health Checker
-         |
-         |
-         v
-     Backend Servers
-
+                 Client
+                    │
+                    ▼
+          +------------------+
+          |  Load Balancer   |
+          +--------+---------+
+                   │
+        +----------+-----------+
+        │          │           │
+        ▼          ▼           ▼
+  Scheduler   Statistics   Health Checker
+        │
+        ▼
++-------+-------+-------+
+| Backend1 | Backend2 | Backend3 |
++----------+----------+----------+
 ```
 
 ---
 
-## Scheduling Algorithms
+## ⚙ Scheduling Algorithms
 
 ### Round Robin
 
-Requests are distributed equally.
-
 ```
-
-Client 1 → Backend 1
-
-Client 2 → Backend 2
-
-Client 3 → Backend 3
-
-Client 4 → Backend 1
-
+Request 1 → Backend 1
+Request 2 → Backend 2
+Request 3 → Backend 3
+Request 4 → Backend 1
 ```
 
 ---
 
 ### Least Connections
 
-The request is forwarded to the backend having the fewest active clients.
+Each request is routed to the backend with the fewest active client connections.
 
 ---
 
-## Health Checking
+## ❤️ Health Checking
 
-Every 5 seconds:
+Every 5 seconds the load balancer:
 
-- Try TCP connect
-- Backend UP → Available
-- Backend DOWN → Removed from scheduling
-- Recovery happens automatically
+- Attempts a TCP connection to each backend
+- Marks unreachable servers as **DOWN**
+- Removes unhealthy servers from scheduling
+- Automatically restores them when they become available again
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```
-
 include/
-
-Backend.h
-
-BackendServer.h
-
-Config.h
-
-HealthChecker.h
-
-LoadBalancer.h
-
-Logger.h
-
-Scheduler.h
-
-SocketUtils.h
-
-Statistics.h
-
 src/
-
-Backend.cpp
-
-Config.cpp
-
-HealthChecker.cpp
-
-LoadBalancer.cpp
-
-Logger.cpp
-
-Scheduler.cpp
-
-SocketUtils.cpp
-
-Statistics.cpp
-
-backend_main.cpp
-
-client_main.cpp
-
-load_balancer_main.cpp
-
 config.txt
-
 CMakeLists.txt
-
 README.md
-
 ```
 
 ---
 
-## Build
+## 🛠 Build
 
 ```bash
 mkdir build
-
 cd build
-
 cmake ..
-
-make
+cmake --build .
 ```
 
 ---
 
-## Run
+## ▶ Running
 
-### Terminal 1
+### Backend Servers
 
 ```bash
 ./backend 9001 Backend1
-```
-
-### Terminal 2
-
-```bash
 ./backend 9002 Backend2
-```
-
-### Terminal 3
-
-```bash
 ./backend 9003 Backend3
 ```
 
-### Terminal 4
+### Load Balancer
 
 ```bash
 ./load_balancer
 ```
 
-### Terminal 5
+### Client
 
 ```bash
 ./client
@@ -192,29 +122,65 @@ make
 
 ---
 
-## Future Improvements
+## 🧪 Example
 
-- Thread Pool
-- epoll Support
-- HTTP Parsing
-- Weighted Round Robin
-- Response Time Scheduling
-- Web Dashboard
-- Prometheus Metrics
+```
+Message:
+Hello
+
+Response:
+[Backend2] Hello
+```
+
+Subsequent requests are distributed according to the selected scheduling algorithm.
 
 ---
+Backend1
+Backend2
+Backend3
 
-## Technologies
+↓
+
+Client sends request
+
+↓
+
+Load Balancer
+
+↓
+
+Backend2 replies
+
+↓
+
+Health Checker marks Backend2 DOWN
+
+↓
+
+Traffic automatically shifts to Backend1 & Backend3
+
+## 🧰 Tech Stack
 
 - C++17
 - POSIX Sockets
+- Multithreading (`std::thread`)
 - CMake
-- Multithreading
-- TCP/IP
-- Linux
+- Linux / WSL
 
 ---
 
-## License
+## 🚀 Future Improvements
 
-MIT License
+- Thread Pool
+- epoll-based Event Loop
+- HTTP Load Balancer
+- Weighted Round Robin
+- Response-Time Scheduling
+- Metrics Dashboard
+- Prometheus Integration
+
+---
+
+## 📜 License
+
+MIT
